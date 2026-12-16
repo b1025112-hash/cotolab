@@ -163,6 +163,8 @@ details.src[open]>.row{border-left:4px solid var(--trace);padding-left:12px;marg
 .card.no-do{border:3px solid var(--trace);border-left:10px solid var(--trace);background:var(--chip);padding:20px 22px}.card.no-do p{text-wrap:balance}.hl{white-space:nowrap;background:linear-gradient(transparent 62%,var(--accbg) 62%);color:var(--acc)}
 .rvs{display:flex;flex-wrap:wrap;gap:12px 40px;margin:0 0 16px}.bs{display:inline-flex;align-items:center}.rv{display:inline-flex;align-items:center;gap:14px;white-space:nowrap}
 @media (max-width:720px){.ab-g{grid-template-columns:1fr}.rvs{flex-direction:column;gap:12px}}
+
+#app p,#app .note,#app .card div,#app summary,#app li,#app h1,#app h2{text-wrap:pretty;word-break:auto-phrase;line-break:strict}
 </style>
 </head>
 <body>
@@ -308,7 +310,7 @@ x.ls.slice().sort(function(a,b){return a.t-b.t}).forEach(function(l){var k=C[l.c
 h+='</div><div><div class="sec"><h2 class="sec-t c-crs">所属学生が履修した選択科目</h2><p class="note">同意を得た学生の集計(必修は除く)</p></div><div class="card">';
 if(x.hist.length){x.hist.forEach(function(p){h+='<div style="margin-top:10px"><div class="row" style="justify-content:space-between"><span>'+p[0]+'</span><span>'+p[1]+'%</span></div><div class="bar2"><div style="width:'+p[1]+'%"></div></div></div>'});h+='<p class="note">参考情報です。人数が少ない場合は表示しません。</p>'+(x.real?'<p class="note"><strong>※数値は仮のサンプルです。実際のデータではありません。</strong></p>':'')}else{h+='<p class="note">集計できる人数がまだありません。</p>'}
 h+='</div><div class="card"><strong>研究室の情報</strong>';
-if(x.links){x.links.forEach(function(q){h+='<div><a href="'+q[1]+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 0;color:var(--acc);font-weight:700">'+q[0]+' ↗</a></div>'});h+='<p class="note">外部サイトが新しいタブで開きます。</p>'}else{h+='<p class="note">リンクは未登録です。</p>'}
+if(x.links){x.links.forEach(function(q){h+='<div><a href="'+q[1]+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 0;color:var(--acc);font-weight:700;white-space:nowrap">'+q[0]+' ↗</a></div>'});h+='<p class="note">外部サイトが新しいタブで開きます。</p>'}else{h+='<p class="note">リンクは未登録です。</p>'}
 h+='</div></div></div>';return h}
 function vCourses(id){if(!id||!C[id])return vList('courses');cc=id;var h='<a class="back" href="#courses">← 講義一覧へ</a><div class="grid one"><div><div class="card k-crs hub"><div class="row"><span class="kind k-crs">講義</span><strong style="font-size:18px">'+C[cc].n+'</strong></div><div style="margin-top:6px">'+term(C[cc].t)+'</div></div><div class="sec"><h2 class="sec-t c-lab">つながる研究室</h2><p class="note">この講義が、どの研究室の研究につながるかを示します。つながりが強い順に並べ、関連度は '+fl(3)+'(とても深い)・'+fl(2)+'(深い)・'+fl(1)+'(ある)で表します。</p></div>';var n=0;
 var rs=[];L.forEach(function(x){x.ls.forEach(function(l){if(l.c===cc)rs.push([x,l])})});rs.sort(function(a,b){return a[1].t-b[1].t}).forEach(function(z){n++;h+=item(z[1],z[0].n+' ('+fa(z[0]).join('・')+')','lab',z[0].th,'#labs-'+z[0].id,z[0])});
