@@ -93,7 +93,6 @@ header{border-bottom:4px solid var(--trace)}
 .logo{letter-spacing:.05em}.logo::before{content:"\25A3  ";color:var(--trace)}.logo small{font-size:11px;font-weight:400;color:var(--sub);margin-left:6px}
 h1{letter-spacing:.05em}
 .card,button.pick{border:2px solid var(--line);border-radius:0;box-shadow:none}
-.node .card,button.pick{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
 button.pick{position:relative;padding-right:64px}
 button.pick:hover{border-color:var(--trace);background:var(--chip)}
 .chip,.tier,.tm,.kind,.flt{border-radius:0}.flt{border-width:2px}
@@ -138,7 +137,7 @@ details.src[open]>.row{border-left:4px solid var(--trace);padding-left:12px;marg
 .card:has(.go):has(details.src summary:hover){background:var(--card)}
 .card:has(.go):has(details.src summary:hover) .go{color:inherit}
 
-.hero{position:relative;border:1px solid var(--line);border-top:4px solid var(--acc);background-color:var(--card);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;padding:40px 36px;margin:0 0 48px;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%)}
+.hero{position:relative;border:1px solid var(--line);border-top:4px solid var(--acc);background-color:var(--card);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;padding:40px 36px;margin:0 0 48px}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--card) 35%,transparent 100%);opacity:.92;pointer-events:none}
 .hero>*{position:relative}
 .hero-eb{font-family:"Share Tech Mono",monospace;font-size:14px;letter-spacing:.12em;color:var(--acc);margin:0 0 12px}
