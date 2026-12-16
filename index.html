@@ -94,8 +94,7 @@ header{border-bottom:4px solid var(--trace)}
 h1{letter-spacing:.05em}
 .card,button.pick{border:2px solid var(--line);border-radius:0;box-shadow:none}
 .node .card,button.pick{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
-.node .card::after,button.pick::after{counter-increment:rd;content:"U" counter(rd);position:absolute;top:6px;right:22px;font:11px "Share Tech Mono",monospace;color:var(--sub);letter-spacing:.08em}
-button.pick{position:relative;padding-right:64px}button.pick::after{content:"J" counter(rd)}
+button.pick{position:relative;padding-right:64px}
 button.pick:hover{border-color:var(--trace);background:var(--chip)}
 .chip,.tier,.tm,.kind,.flt{border-radius:0}.flt{border-width:2px}
 .kind{text-transform:uppercase;letter-spacing:.06em}
