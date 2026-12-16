@@ -319,7 +319,7 @@ L.forEach(function(y){h+='<option value="'+y.id+'"'+(y.id===cur?' selected':'')+
 h+='</select></div><div class="card k-lab hub plan-hub"><div class="row"><span class="kind k-lab">研究室</span><strong style="font-size:18px">'+x.n+'</strong></div></div><div class="cols">';
 [['1年生','',1],['2年生','',2],['3年以降','',3],['学年は要確認','',0]].forEach(function(c){
 if(c[2]===0&&!x.ls.some(function(l){return C[l.c].g===0}))return;h+='<div><h2 class="yr">'+c[0]+'</h2>';var n=0;
-x.ls.slice().sort(function(a,b){return a.t-b.t}).forEach(function(l){var k=C[l.c];if(k.g===c[2]){n++;h+='<div class="node n'+l.t+'"><div class="card k-crs"><div class="row"><strong><a class="go" href="#courses-'+l.c+'">'+k.n+' →</a></strong><span class="tier t'+l.t+'">'+T[l.t]+'</span></div><div>'+term(k.t)+'</div><div>'+l.w+'</div></div></div>'}});
+x.ls.slice().sort(function(a,b){return a.t-b.t}).forEach(function(l){var k=C[l.c];if(k.g===c[2]){n++;h+='<div class="node n'+l.t+'"><div class="card k-crs"><div class="row"><strong><a class="go" href="#courses-'+l.c+'">'+k.n+'</a></strong><span class="tier t'+l.t+'">'+T[l.t]+'</span></div><div>'+term(k.t)+'</div><div>'+l.w+'</div></div></div>'}});
 if(!n)h+='<div class="note">該当する講義はありません。</div>';h+='</div>'});return h+'</div>'}
 function draw(){window.scrollTo(0,0);var raw=(location.hash||'#courses').slice(1),p=raw.split('-'),r=p[0],id=p.slice(1).join('-');if(['labs','courses','plan','about'].indexOf(r)<0)r='courses';
 ['labs','courses','plan'].forEach(function(k){var a=document.getElementById('n-'+k);if(k===r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});var lg=document.getElementById('logo');if(r==='about')lg.setAttribute('aria-current','page');else lg.removeAttribute('aria-current');
