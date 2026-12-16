@@ -291,6 +291,12 @@ button.pick::before,.node .card::before{transition:none}
 button.pick:hover::before,button.pick:active::before,button.pick:focus-visible::before,.node .card:hover::before,.node .card:has(.go:active)::before,.node .card:has(.go:focus-visible)::before{transition:opacity .12s ease}
 button.pick strong,.node .card .row strong{line-height:1.4}
 button.pick{line-height:1.5}
+button.pick,.card:has(.go){transition:transform .18s ease,box-shadow .18s ease;position:relative}
+button.pick:hover,.card:has(.go):hover,button.pick:focus-visible,.card:has(.go:focus-visible){transform:translate(-3px,-3px);box-shadow:4px 4px 0 0 var(--acc)}
+button.pick:active,.card:has(.go:active){transform:translate(0,0);box-shadow:1px 1px 0 0 var(--acc)}
+.card:has(.go):has(details.src summary:hover){transform:none;box-shadow:none}
+@media (hover:none){button.pick:hover,.card:has(.go):hover{transform:none;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){button.pick,.card:has(.go){transition:none}}
 </style>
 </head>
 <body>
