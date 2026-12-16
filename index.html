@@ -297,6 +297,13 @@ button.pick:active,.card:has(.go:active){transform:translate(0,0);box-shadow:1px
 .card:has(.go):has(details.src summary:hover){transform:none;box-shadow:none}
 @media (hover:none){button.pick:hover,.card:has(.go):hover{transform:none;box-shadow:none}}
 @media (prefers-reduced-motion:reduce){button.pick,.card:has(.go){transition:none}}
+button.pick,.card:has(.go){transition:none}
+button.pick:hover,.card:has(.go):hover,button.pick:focus-visible,.card:has(.go:focus-visible),button.pick:active,.card:has(.go:active){transform:none!important;box-shadow:none!important;background:transparent!important}
+button.pick strong,.card .go{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:4px}
+button.pick:hover strong,button.pick:focus-visible strong,button.pick:active strong,.card:hover .go,.card:has(.go:focus-visible) .go,.card:has(.go:active) .go{text-decoration-color:currentColor}
+@media (hover:none){button.pick:hover strong,.card:hover .go{text-decoration-color:transparent}button.pick:active strong,.card:has(.go:active) .go{text-decoration-color:currentColor}}
+.card:has(.go):has(details.src summary:hover) .go{text-decoration-color:transparent}
+button.pick:hover,button.pick:focus-visible,button.pick:active{border-bottom-color:rgba(120,70,72,.22)!important}
 </style>
 </head>
 <body>
