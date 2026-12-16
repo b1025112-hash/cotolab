@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="description" content="受ける意味を感じない講義も、研究室につながっているかも。未来大の講義と研究室のつながりを、公開情報とAIで調べられます。">
 <title>CoToLab（ことらぼ）|その講義、研究室につながってるかも</title>
-<meta name="claude:search" content="CoToLab(コトラボ)は、大学の講義と研究室のつながりを調べるサイトの試作です。講義や研究室を選ぶと、つながる研究室や講義が、電球の数で示す関連度つきで出ます。基板の配線のような見た目で、データの多くは仮のサンプルです。">
+<meta name="claude:search" content="CoToLab(コトラボ)は、大学の講義と研究室のつながりを調べるサイトの試作です。講義や研究室を選ぶと、つながる研究室や講義が、四角の数で示す関連度つきで出ます。基板の配線のような見た目で、データの多くは仮のサンプルです。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap">
@@ -165,6 +165,115 @@ details.src[open]>.row{border-left:4px solid var(--trace);padding-left:12px;marg
 @media (max-width:720px){.ab-g{grid-template-columns:1fr}.rvs{flex-direction:column;gap:12px}}
 
 #app p,#app .note,#app .card div,#app summary,#app li,#app h1,#app h2{text-wrap:pretty;word-break:auto-phrase;line-break:strict}
+
+/* ===== プレビュー:枠なしリスト ===== */
+body{background-image:none;background:var(--card)}
+button.pick,.node .card{position:relative;display:block;width:100%;box-sizing:border-box;border:0;border-bottom:1px solid rgba(120,70,72,.22);border-left:0;border-radius:0;background:transparent;padding:16px 8px 16px 48px;text-align:left}
+button.pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0}
+button.pick.k-crs,button.pick.k-lab,.card.k-crs,.card.k-lab,.n0 .card{border-left:0;border-color:rgba(120,70,72,.22)}
+button.pick::before,.node .card::before{content:"";position:absolute;left:10px;top:17px;width:24px;height:24px;background:no-repeat center/contain}
+button.pick.k-crs::before,.node .card.k-crs::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B94047' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E")}
+button.pick.k-lab::before,.node .card.k-lab::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B94047' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E")}
+button.pick:hover{background:var(--chip);border-color:var(--line)}
+.node{margin-left:0}
+.node::before,.node::after{display:none}
+.cols{padding-top:0}.cols::before,.cols::after,.cols>div::before{display:none}.cols .node{margin-left:0}
+.hub{border:0;border-bottom:1px solid rgba(120,70,72,.35);background:transparent;padding:16px 8px}
+.hub::before{display:none}
+.hub.card{padding-left:8px}
+details.src summary{border:0;background:none;padding:0;min-height:0;text-decoration:underline;text-underline-offset:3px;color:var(--sub)}
+details.src[open] summary,details.src summary:hover{background:none;box-shadow:none;border:0}
+details.src summary::before{display:none}
+.grid.split{gap:32px}
+.tm,.tm.y,.tm.req,.tm.opt,.tm.chk{background:var(--chip);color:var(--ink);border:0;font-weight:700;white-space:nowrap}
+button.pick>.kind,.node .card .kind{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tm,.tm.y,.tm.req,.tm.opt,.tm.chk{background:none;border:0;padding:0;color:var(--sub);font-weight:700}
+.term{display:inline-flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.tier,.tier.t0,.tier.t1,.tier.t2{background:none;border:0;padding:0;color:var(--ink)}
+
+/* ===== 全体の枠を消す ===== */
+.card,.hero,.hub,.hnode,.no-do,.card.no-do,button.pick.k-crs,button.pick.k-lab,.card.k-crs,.card.k-lab{border-top:0;border-right:0;border-left:0}
+.hero{border:0;background-image:none;background-color:transparent;padding:8px 0 24px}
+.hero::before{display:none}
+.hnode,.hnode.k-crs,.hnode.k-lab,.hnode.dim{border:0;background:var(--chip)}
+.card:not(.hub):not(.no-do){border:0}
+.card.no-do{border:0;background:var(--chip)}
+.search input,select,input[type="search"],input[type="text"]{border:0;background:var(--chip);border-radius:0}
+.flt{border:0;background:var(--chip);color:var(--ink)}
+.flt[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.chip,.chip.fld,.chip.fld{border:0;background:none;padding:0;color:var(--sub);font-weight:700}
+.chip.fld+.chip.fld{margin-left:6px}
+h2.yr{border:0;background:var(--chip);padding:6px 14px}
+details.src[open]>.row{border-left:0;padding-left:0}
+.hero-c button,.hero-c button.k-crs,.hero-c button.k-lab{border:0;background:var(--chip);color:var(--ink)}
+.hero-c .p{background:var(--acc);color:var(--onacc)}
+button.pick[aria-pressed="true"]{box-shadow:none}
+.hero{margin:0 0 8px;padding:8px 0 0}
+.hero{margin:0 0 56px}
+.ab{margin:0 0 80px}
+.ab .sec-t{font-size:26px!important;margin:0 0 24px;line-height:1.3}
+.ab-g{gap:32px}
+@media (max-width:720px){.ab-g{gap:0}.ab-g .pick{padding-top:20px;padding-bottom:20px;margin:0}}
+.gyo{font-size:15px;font-weight:700;color:var(--crs,#46604f);margin:20px 0 0;padding:0 8px 6px;border-bottom:2px solid rgba(120,70,72,.45);letter-spacing:.1em}.gyo:first-child{margin-top:4px}
+.ro{font-size:12px;font-weight:400;color:var(--sub);letter-spacing:.04em;white-space:nowrap}
+.gyo{display:none!important}
+/* ===== 全体を #B94047 に統一 ===== */
+:root{--acc:#B94047;--lab:#B94047;--crs:#B94047;--trace:#B94047;--accbg:#F5DEDF;--labbg:#F5DEDF;--crsbg:#F5DEDF;--bg:#FBF7F6;--card:#FFFFFF;--ink:#2A1D1E;--sub:#5E4B4C;--line:#E3D3D3;--chip:#F3E8E8;--grid:transparent;--grid2:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--acc:#E0777D;--lab:#E0777D;--crs:#E0777D;--trace:#E0777D;--accbg:#3A1E20;--labbg:#3A1E20;--crsbg:#3A1E20;--bg:#1C1314;--card:#271A1B;--ink:#F3E8E8;--sub:#C9B0B1;--line:#4A3234;--chip:#33211F}}
+:root[data-theme="dark"]{--acc:#E0777D;--lab:#E0777D;--crs:#E0777D;--trace:#E0777D;--accbg:#3A1E20;--labbg:#3A1E20;--crsbg:#3A1E20;--bg:#1C1314;--card:#271A1B;--ink:#F3E8E8;--sub:#C9B0B1;--line:#4A3234;--chip:#33211F}
+.no-do,.card.no-do{background:#F5DEDF}
+.hnode.k-lab,.hnode.k-crs{border-left-color:#B94047}
+.tg{background:#F5DEDF}
+.search input,input[type=search]{background:#EDEDED!important;color:#2A1D1E}
+.search input::placeholder{color:#8A8A8A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .search input,:root:not([data-theme="light"]) input[type=search]{background:#3A3A3A!important;color:#F3E8E8}}
+.fl.ndg{width:42px;height:15px;margin-left:6px;vertical-align:-2px;color:var(--acc)}
+.noteov{position:fixed;inset:0;background:rgba(30,15,16,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.notebox{position:relative;background:var(--card);color:var(--ink);max-width:440px;width:100%;padding:28px 24px 22px;box-shadow:0 8px 30px rgba(0,0,0,.25);text-wrap:pretty}
+.notebox strong{display:block;font-size:18px;color:var(--acc);margin:0 28px 10px 0}
+.notebox p{margin:0 0 20px;line-height:1.8;font-size:15px}
+.noteoffl{display:flex;align-items:center;gap:8px;margin:0 0 16px;font-size:14px;color:var(--sub);cursor:pointer;min-height:32px}
+.noteoffl input{width:18px;height:18px;accent-color:var(--acc);margin:0}
+.noteb{font:inherit;font-size:15px;font-weight:700;color:var(--acc);background:none;border:0;padding:6px 0;margin:0 0 12px;min-height:40px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.noterow{display:flex;justify-content:flex-end;margin-top:32px}
+.noterow .noteb{margin:0}
+.notex{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;background:none;font-size:26px;line-height:1;color:var(--sub);cursor:pointer}
+.noteok{font:inherit;font-weight:700;border:0;background:var(--acc);color:#fff;min-height:44px;padding:0 24px;cursor:pointer}
+.hero-s{font-size:30px!important;line-height:1.5}
+.hero-d2{font-size:18px!important;line-height:1.9}
+.ab .pick strong{font-size:20px}
+.ab .pick .note,.ab .note{font-size:16px!important;line-height:1.85}
+.ab .card p{font-size:18px}
+.ab .card p.note{font-size:16px!important}
+.ab .rv{font-size:18px}
+.ab .no-do p:first-child{font-size:21px!important}
+.ab .no-do p:last-child{font-size:19px!important}
+.ab .fl.ndg{width:52px;height:19px}
+.tg,.lead .tg,b.tg{background:none!important;box-shadow:none;border:0;padding:0;text-decoration:none}
+@media (min-width:721px){.bar{align-items:stretch}.logo{display:flex;align-items:center}nav{align-items:stretch}nav a{display:flex;align-items:center}}
+nav a[aria-current="page"]{background:var(--acc)!important;color:#fff!important;border-bottom-color:transparent!important;border-top-color:transparent!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav a[aria-current="page"]{color:#1C1314!important}}
+nav a[aria-current="page"]{background:transparent!important;color:var(--ink)!important;font-weight:700}
+nav a:active,nav a:focus-visible{background:var(--acc)!important;color:#fff!important;outline:0}
+@media (hover:hover){nav a:hover{background:var(--acc)!important;color:#fff!important}}
+@media (min-width:721px){nav a[aria-current="page"]{border-bottom:4px solid var(--acc)!important;border-top-color:transparent!important}}
+@media (max-width:720px){nav a[aria-current="page"]{border-top:6px solid var(--acc)!important;padding-top:9px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav a:hover,:root:not([data-theme="light"]) nav a:active,:root:not([data-theme="light"]) nav a:focus-visible{color:#1C1314!important}}
+@media (min-width:721px){nav{position:relative}}
+nav a{transition:background-color .25s ease,color .25s ease}
+nav a[aria-current="page"]{border-bottom:0!important;border-top:0!important;padding-top:revert}
+.nind{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--acc);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.4,0,.2,1),width .35s cubic-bezier(.4,0,.2,1),opacity .25s ease}
+@media (max-width:720px){nav a[aria-current="page"]{padding-top:12px!important}.nind{bottom:auto;top:0;height:6px}}
+@media (prefers-reduced-motion:reduce){nav a,.nind{transition:none}}
+nav a:active,nav a:focus-visible{background:var(--accbg)!important;color:var(--acc)!important}
+@media (hover:hover){nav a:hover{background:var(--accbg)!important;color:var(--acc)!important}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav a:hover,:root:not([data-theme="light"]) nav a:active,:root:not([data-theme="light"]) nav a:focus-visible{color:var(--acc)!important}}
+nav a[aria-current="page"]{font-weight:500!important}
+.nind{height:2px!important}
+@media (max-width:720px){.nind{height:3px!important}}
+nav a:active,nav a:focus-visible{background:#FAF0F0!important;color:var(--ink)!important}
+@media (hover:hover){nav a:hover{background:#FAF0F0!important;color:var(--ink)!important}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav a:hover,:root:not([data-theme="light"]) nav a:active,:root:not([data-theme="light"]) nav a:focus-visible{background:#2A1D1E!important;color:var(--ink)!important}}
 </style>
 </head>
 <body>
@@ -173,7 +282,7 @@ details.src[open]>.row{border-left:4px solid var(--trace);padding-left:12px;marg
 <main id="app"></main>
 <script>
 var C={la:{n:'線形代数1-GHIJKL',g:1,t:'1年後期 必修:複雑系,知能システム 選択'},pr:{n:'プログラミング演習1-ABCDEF',g:1,t:'1年前期 必修:情報システム,情報デザイン 選択'},st:{n:'確率・統計',g:2,t:'2年前期 選択'},im:{n:'画像情報処理2-EFGHI',g:2,t:'2年後期 選択'},cg:{n:'認知科学入門',g:2,t:'2年前期 選択'},ml:{n:'機械学習3-GHI',g:3,t:'3年 選択'},pj:{n:'プロジェクト学習',g:3,t:'3年 必修:全コース'},ie:{n:'情報表現入門',g:1,t:'1年前期'},d2:{n:'情報デザインII',g:2,t:'2年後期 第4Q'},dp:{n:'情報デザイン演習II',g:2,t:'2年後期 第4Q'},cs:{n:'認知科学',g:1,t:'1〜4年前期'},hi:{n:'ヒューマンインタフェース3',g:3,t:'3年前期'},hp:{n:'ヒューマンインタフェース演習3',g:3,t:'3年前期'},sp:{n:'インタラクティブシステム特論II',g:3,t:'大学院(M1,2)'},nw:{n:'コンピュータネットワーク2-ABCD',g:2,t:'2年後期 選択'},ai:{n:'人工知能入門2-GHI',g:2,t:'2年前期 選択'},cx:{n:'複雑系入門1-JKL',g:1,t:'1年後期 必修:複雑系 選択'},mk:{n:'モデル化と要求開発',g:3,t:'3年'},sd:{n:'ソフトウェア設計論',g:3,t:'3年'},ip:{n:'情報処理演習I',g:2,t:'2年'},ep:{n:'enPiT科目',g:3,t:'3年 選択'},ic:{n:'ICTデザイン通論',g:3,t:'大学院'},gd:{n:'現代デザイン論',g:1,t:'1〜4年'},ds:{n:'データ構造とアルゴリズム2-ABCD',g:2,t:'2年前期 必修:情報システム 選択'},dd:{n:'デザイン基礎演習1-EF',g:1,t:'1年後期 必修:情報デザイン 選択'},mm:{n:'数理モデル論2-JKL',g:2,t:'2年前期 必修:複雑系 選択'},rb:{n:'ロボット工学入門2-GHI',g:2,t:'2年後期 選択'},se:{n:'ソフトウェア工学入門2-ABCD',g:2,t:'2年前期 必修:情報システム 選択'},os:{n:'オペレーティングシステム2-ABCD',g:2,t:'2年後期 必修:情報システム 選択'},db:{n:'データベース',g:2,t:'2年前期 選択'},sc:{n:'セキュリティ基礎2-ABCD',g:2,t:'2年後期 選択'},io:{n:'IoTシステム入門2-ABCDGHI',g:2,t:'2年前期 選択'},gx:{n:'グラフィックデザイン演習1-EF',g:1,t:'1年前期 必修:情報デザイン 選択'},ix:{n:'インタラクションデザイン2-EF',g:2,t:'2年前期 必修:情報デザイン 選択'},av:{n:'音響・映像表現2-EF',g:2,t:'2年後期 選択'},de:{n:'微分方程式1-JKL',g:1,t:'1年後期 必修:複雑系 選択'},ns:{n:'ネットワーク科学入門2-JKL',g:2,t:'2年前期 選択'},kr:{n:'知識表現と推論2-GHI',g:2,t:'2年後期 必修:知能システム 選択'},pa:{n:'パターン認識2-GHIJKL',g:2,t:'2年後期 選択'},ir:{n:'情報リテラシー',g:1,t:'1年前期 必修:全コース'},mb:{n:'数学基礎',g:1,t:'1年前期 必修:全コース'},dsn:{n:'データサイエンス入門',g:1,t:'1年後期 選択'},is:{n:'インタラクティブシステム3',g:3,t:'3年'},am:{n:'人工知能とメディア3',g:3,t:'3年'},iy:{n:'インタラクティブシステム通論',g:3,t:'大学院(M1,2)'}};
-function fl(n){var h='';for(var i=0;i<3;i++){var on=i<n;h+='<svg class="fl'+(on?' on':'')+'" viewBox="0 0 24 28" aria-hidden="true" opacity="'+(on?1:.4)+'"><path d="M12 2a7.5 7.5 0 0 0-4.3 13.7c.8.6 1.3 1.4 1.3 2.3V19h6v-1c0-.9.5-1.7 1.3-2.3A7.5 7.5 0 0 0 12 2z" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 22h5M10.5 25h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'+(on?'<path d="M10 17l2-5 2 5" stroke="rgba(110,60,0,.6)" stroke-width="1.2" fill="none" stroke-linecap="round"/>':'')+'</svg>'}return h}
+function fl(n){var xs=[6,22,38],h='<svg class="fl ndg" viewBox="0 0 44 16" aria-hidden="true">';for(var i=0;i<2;i++){var on=i<n-1;h+='<line x1="'+(xs[i]+4.5)+'" y1="8" x2="'+(xs[i+1]-4.5)+'" y2="8" stroke="currentColor" stroke-width="2" '+(on?'':'stroke-dasharray="2 2" opacity=".35"')+'/>'}for(var k=0;k<3;k++){var o=k<n;h+='<rect x="'+(xs[k]-4)+'" y="4" width="8" height="8" '+(o?'fill="currentColor" stroke="currentColor"':'fill="none" stroke="currentColor" opacity=".4"')+' stroke-width="1.6"/>'}return h+'</svg>'}
 var T=['<span aria-hidden="true">関連度:'+fl(3)+'</span><span class="sr">関連度がとても深い</span>','<span aria-hidden="true">関連度:'+fl(2)+'</span><span class="sr">関連度が深い</span>','<span aria-hidden="true">関連度:'+fl(1)+'</span><span class="sr">関連度がある</span>'];
 var SRC={o:'公式情報',a:'AIによる一般的な説明',n:'確認できません'};
 var L=[
@@ -297,15 +406,19 @@ function needNote(r,lb){if(!(lb&&facUrl(lb)))return true;return r.replace('教�
 function item(l,title,kd,sub,href,lb){return '<div class="node n'+l.t+'"><div class="card k-'+kd+'"><div class="row"><span class="kind k-'+kd+'">'+(kd==='lab'?'研究室':'講義')+'</span><strong>'+(href?'<a class="go" href="'+href+'">'+title+'</a>':title)+'</strong><span class="tier t'+l.t+'">'+T[l.t]+'</span></div>'+(sub?'<div class="note theme">研究テーマ:'+sub+'</div>':'')+(l.tm?'<div>'+term(l.tm)+'</div>':'')+'<div>'+l.w+'</div><details class="src"><summary>根拠を見る</summary><div class="row note" style="margin-top:8px">'+badge(l)+(l.r?'<span>出典:'+srcLink(l.r,lb)+'</span>':'')+'</div>'+(l.r&&needNote(l.r,lb)?'<p class="note" style="margin:8px 0 0">この出典は、公開ページのリンクを確認できていないため、名前のみ載せています。</p>':'')+'</details></div></div>'}
 function filt(){var h='<div role="group" aria-label="分野で絞り込む" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px">';['all'].concat(FS).forEach(function(f){h+='<button class="flt" data-f="'+f+'" aria-pressed="'+(ff===f)+'">'+(f==='all'?'すべて':f)+'</button>'});return h+'</div>'}
 function nz(x){return x.toLowerCase().replace(/[\s\u3000]/g,'')}
-function llist(){var qq=nz(lq),h='',n=0;L.filter(function(y){return (ff==='all'||fa(y).indexOf(ff)>=0)&&(!qq||nz(y.n).indexOf(qq)>=0)}).forEach(function(y){n++;h+='<button class="pick k-lab" data-lab="'+y.id+'"><span class="kind k-lab">研究室</span> <strong>'+y.n+'</strong> '+fchips(y)+(y.real?' <span class="chip">公開情報ベース</span>':'')+'<div class="note">'+y.th+'</div></button>'});return n?h:'<p class="note">「'+lq.replace(/[<>&]/g,'')+'」に当てはまる研究室はありません。</p>'}
+var ROMA={"竹川佳成": "TAKEGAWA Yoshinari", "伊藤恵": "ITO Kei", "長田純一": "OSADA Junichi", "角薫": "SUMI Kaoru", "青木遥人": "AOKI Haruto", "松岡千春": "MATSUOKA Chiharu", "久保田修": "KUBOTA Osamu", "水野里香": "MIZUNO Rika", "森本圭介": "MORIMOTO Keisuke", "石田奈緒": "ISHIDA Nao", "河合慎一": "KAWAI Shinichi", "村上亜美": "MURAKAMI Ami", "藤原浩二": "FUJIWARA Koji", "西村結衣": "NISHIMURA Yui", "岡田拓海": "OKADA Takumi", "吉岡麻衣": "YOSHIOKA Mai", "内山隆": "UCHIYAMA Takashi"};
+function ro(n){var k=n.replace(/ 研究室.*$/,'');return ROMA[k]?' <span class="ro">'+ROMA[k]+'</span>':''}
+var YOMI={b:'あおき',i:'いしだ',d:'いとう',p:'うちやま',n:'おかだ',e:'おさだ',j:'かわい',f:'くぼた',q:'すみ',a:'たけがわ',m:'にしむら',l:'ふじわら',c:'まつおか',g:'みずの',k:'むらかみ',h:'もりもと',o:'よしおか'};
+function gyo(k){var c=k.charAt(0),T=[['あ','あいうえお'],['か','かきくけこ'],['さ','さしすせそ'],['た','たちつてと'],['な','なにぬねの'],['は','はひふへほ'],['ま','まみむめも'],['や','やゆよ'],['ら','らりるれろ'],['わ','わをん']];for(var i=0;i<T.length;i++)if(T[i][1].indexOf(c)>=0)return T[i][0]+'行';return ''}
+function llist(){var qq=nz(lq),h='',n=0,lg='';L.slice().sort(function(x,y){var a=YOMI[x.id]||x.id,b=YOMI[y.id]||y.id;return a<b?-1:a>b?1:0}).filter(function(y){return (ff==='all'||fa(y).indexOf(ff)>=0)&&(!qq||nz(y.n).indexOf(qq)>=0)}).forEach(function(y){n++;var g=gyo(YOMI[y.id]||'');if(g!==lg){lg=g;h+='<div class="gyo" role="heading" aria-level="2">'+g+'</div>'}h+='<button class="pick k-lab" data-lab="'+y.id+'"><span class="kind k-lab">研究室</span> <strong>'+y.n+'</strong>'+ro(y.n)+' '+fchips(y)+'<div class="note">'+y.th+'</div></button>'});return n?h:'<p class="note">「'+lq.replace(/[<>&]/g,'')+'」に当てはまる研究室はありません。</p>'}
 function lsearch(){return '<div class="search"><label for="lq" class="note">教授の名前で検索</label><input id="lq" type="search" value="'+lq.replace(/"/g,'&quot;').replace(/</g,'&lt;')+'" placeholder="例:竹川" autocomplete="off"></div>'}
-function clist(){var qq=cq.trim().toLowerCase(),h='',n=0;Object.keys(C).sort(function(a,b){return (REAL.indexOf(a)<0)-(REAL.indexOf(b)<0)}).forEach(function(q){if(qq&&C[q].n.toLowerCase().indexOf(qq)<0)return;n++;h+='<button class="pick k-crs" data-c="'+q+'"><span class="kind k-crs">講義</span> <strong>'+C[q].n+'</strong>'+(REAL.indexOf(q)>=0?' <span class="chip">公開情報ベース</span>':'')+'<div style="margin-top:4px">'+term(C[q].t)+'</div></button>'});return n?h:'<p class="note">「'+cq.replace(/[<>&]/g,'')+'」に当てはまる講義はありません。</p>'}
+function clist(){var qq=cq.trim().toLowerCase(),h='',n=0;Object.keys(C).sort(function(a,b){return (REAL.indexOf(a)<0)-(REAL.indexOf(b)<0)}).forEach(function(q){if(qq&&C[q].n.toLowerCase().indexOf(qq)<0)return;n++;h+='<button class="pick k-crs" data-c="'+q+'"><span class="kind k-crs">講義</span> <strong>'+C[q].n+'</strong>'+'<div style="margin-top:4px">'+term(C[q].t)+'</div></button>'});return n?h:'<p class="note">「'+cq.replace(/[<>&]/g,'')+'」に当てはまる講義はありません。</p>'}
 function csearch(){return '<div class="search"><label for="cq" class="note">講義名で検索</label><input id="cq" type="search" value="'+cq.replace(/"/g,'&quot;').replace(/</g,'&lt;')+'" placeholder="例:データベース" autocomplete="off"></div>'}
-function vList(k){var h='<h1>'+(k==='labs'?'研究室から探す':'講義から探す')+'</h1><p class="note lead">'+(k==='labs'?'気になる研究室を選ぶと、<b class="tg">つながる</b>講義がわかります。':'気になる講義を選ぶと、その講義がどの研究室の研究に<b class="tg">つながる</b>かがわかります。')+'</p>'+(k==='labs'?lsearch()+filt():csearch())+'<div id="'+(k==='labs'?'llist':'clist')+'">';
+function vList(k){var h='<h1>'+(k==='labs'?'研究室から探す':'講義から探す')+'</h1><p class="note lead">'+(k==='labs'?'気になる研究室を選ぶと、<b class="tg">つながる</b>講義がわかります。':'気になる講義を選ぶと、その講義がどの研究室の研究に<b class="tg">つながる</b>かがわかります。')+'</p>'+(k==='labs'?lsearch()+filt():csearch())+(k==='labs'?'<h2 class="sec-t" style="margin:28px 0 4px">研究室一覧</h2>':'')+'<div id="'+(k==='labs'?'llist':'clist')+'">';
 if(k==='labs')h+=llist();
 else h+=clist();
 return h+'</div>'}
-function vLabs(id){if(!id||!lab(id))return vList('labs');cur=id;var x=lab(cur),h='<a class="back" href="#labs">← 研究室一覧へ</a><div class="note">'+(x.real?'公開情報にもとづく試作です。講義は大学の公開情報(教員ページ・履修検索)、つながりの一文はAIによる案です。':'')+'</div><div class="grid split"><div><div class="card k-lab hub"><div class="row"><span class="kind k-lab">研究室</span><strong style="font-size:18px">'+x.n+'</strong></div><div>'+x.th+'</div><div class="row">'+fchips(x,'分野:')+'<span class="note">キーワード</span>'+x.tags.map(function(t){return '<span class="chip">'+t+'</span>'}).join('')+'</div></div><div class="sec"><h2 class="sec-t c-crs">つながる講義</h2><p class="note">研究へのつながりが強い順に並べています。関連度は '+fl(3)+'(とても深い)・'+fl(2)+'(深い)・'+fl(1)+'(ある)で表します。</p></div>';
+function vLabs(id){if(!id||!lab(id))return vList('labs');cur=id;var x=lab(cur),h='<a class="back" href="#labs">← 研究室一覧へ</a><div class="note">'+(x.real?'公開情報にもとづく試作です。講義は大学の公開情報(教員ページ・履修検索)、つながりの一文はAIによる案です。':'')+'</div><div class="grid split"><div><div class="card k-lab hub"><div class="row"><span class="kind k-lab">研究室</span><strong style="font-size:18px">'+x.n+'</strong>'+ro(x.n)+'</div><div>'+x.th+'</div><div class="row">'+fchips(x,'分野:')+'<span class="note">キーワード</span>'+x.tags.map(function(t){return '<span class="chip">'+t+'</span>'}).join('')+'</div></div><div class="sec"><h2 class="sec-t c-crs">つながる講義</h2><p class="note">研究へのつながりが強い順に並べています。関連度は '+fl(3)+'(とても深い)・'+fl(2)+'(深い)・'+fl(1)+'(ある)で表します。</p></div>';
 x.ls.slice().sort(function(a,b){return a.t-b.t}).forEach(function(l){var k=C[l.c];h+=item({t:l.t,w:l.w,s:l.s,r:l.r,tm:k.t},k.n,'crs',null,'#courses-'+l.c,x)});
 h+='</div><div><div class="sec"><h2 class="sec-t c-crs">所属学生が履修した選択科目</h2><p class="note">同意を得た学生の集計(必修は除く)</p></div><div class="card">';
 if(x.hist.length){x.hist.forEach(function(p){h+='<div style="margin-top:10px"><div class="row" style="justify-content:space-between"><span>'+p[0]+'</span><span>'+p[1]+'%</span></div><div class="bar2"><div style="width:'+p[1]+'%"></div></div></div>'});h+='<p class="note">参考情報です。人数が少ない場合は表示しません。</p>'+(x.real?'<p class="note"><strong>※数値は仮のサンプルです。実際のデータではありません。</strong></p>':'')}else{h+='<p class="note">集計できる人数がまだありません。</p>'}
@@ -313,22 +426,30 @@ h+='</div><div class="card"><strong>研究室の情報</strong>';
 if(x.links){x.links.forEach(function(q){h+='<div><a href="'+q[1]+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 0;color:var(--acc);font-weight:700;white-space:nowrap">'+q[0]+' ↗</a></div>'});h+='<p class="note">外部サイトが新しいタブで開きます。</p>'}else{h+='<p class="note">リンクは未登録です。</p>'}
 h+='</div></div></div>';return h}
 function vCourses(id){if(!id||!C[id])return vList('courses');cc=id;var h='<a class="back" href="#courses">← 講義一覧へ</a><div class="grid one"><div><div class="card k-crs hub"><div class="row"><span class="kind k-crs">講義</span><strong style="font-size:18px">'+C[cc].n+'</strong></div><div style="margin-top:6px">'+term(C[cc].t)+'</div></div><div class="sec"><h2 class="sec-t c-lab">つながる研究室</h2><p class="note">この講義が、どの研究室の研究につながるかを示します。つながりが強い順に並べ、関連度は '+fl(3)+'(とても深い)・'+fl(2)+'(深い)・'+fl(1)+'(ある)で表します。</p></div>';var n=0;
-var rs=[];L.forEach(function(x){x.ls.forEach(function(l){if(l.c===cc)rs.push([x,l])})});rs.sort(function(a,b){return a[1].t-b[1].t}).forEach(function(z){n++;h+=item(z[1],z[0].n+' ('+fa(z[0]).join('・')+')','lab',z[0].th,'#labs-'+z[0].id,z[0])});
+var rs=[];L.forEach(function(x){x.ls.forEach(function(l){if(l.c===cc)rs.push([x,l])})});rs.sort(function(a,b){return a[1].t-b[1].t}).forEach(function(z){n++;h+=item(z[1],z[0].n+ro(z[0].n)+' ('+fa(z[0]).join('・')+')','lab',z[0].th,'#labs-'+z[0].id,z[0])});
 if(!n)h+='<div class="card note">つながる研究室は、まだ登録されていません。</div>';return h+'</div></div>'}
-function vAbout(){return '<section class="hero" aria-label="CoToLabの紹介"><h1 class="hero-t">CoToLab<small>コトラボ</small></h1><p class="hero-s">受ける意味を感じない講義、<br>研究室につながってるかも。</p><p class="hero-d2"><span style="display:inline-block">未来大の講義が、</span><span style="display:inline-block">どの研究室につながるか調べられます。</span><br><span style="display:inline-block">講義名を選ぶだけ。</span><span style="display:inline-block">根拠も見られます。</span></p><div class="hero-d" aria-hidden="true"><div class="hnode k-crs"><span class="kind k-crs">講義</span><strong>情報デザインII</strong></div><div class="hero-w"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 50H40V17H100" style="stroke-width:6px"/><path d="M0 50H40V50H100" style="stroke-width:6px"/><path d="M0 50H40V83H100" style="stroke-width:2px;stroke-dasharray:6 5"/></svg></div><div class="hero-r"><div class="hnode k-lab"><span class="kind k-lab">研究室</span><strong>竹川佳成 研究室</strong><span style="white-space:nowrap">'+fl(3)+'</span></div><div class="hnode k-lab"><span class="kind k-lab">研究室</span><strong>長田純一 研究室</strong><span style="white-space:nowrap">'+fl(3)+'</span></div><div class="hnode dim"><span class="kind k-lab">研究室</span><span>ほかの研究室も</span></div></div></div><div class="hero-c"><button type="button" class="k-crs" data-go="courses"><span class="kind k-crs">講義</span>講義から探す</button><button type="button" class="k-lab" data-go="labs"><span class="kind k-lab">研究室</span>研究室から探す</button></div></section>'+'<section class="ab"><h2 class="sec-t">できること</h2><div class="ab-g"><button class="pick k-crs" data-go="courses"><strong>講義から探す</strong><div class="note">講義を選ぶと、その講義がつながる研究室が出ます。受ける意義を知りたいときに。</div></button><button class="pick k-lab" data-go="labs"><strong>研究室から探す</strong><div class="note">研究室を選ぶと、つながる講義と、所属学生が履修した選択科目が出ます。分野や教授名でも探せます。</div></button><button class="pick" data-go="plan"><strong>履修計画(参考)</strong><div class="note">目指す研究室に向けた、学年ごとの講義の流れを見られます。</div></button></div></section><section class="ab"><h2 class="sec-t">関連度の見かた</h2><div class="card"><p class="rvs"><span class="rv"><span class="bs">'+fl(3)+'</span>とても深い</span><span class="rv"><span class="bs">'+fl(2)+'</span>深い</span><span class="rv"><span class="bs">'+fl(1)+'</span>ある</span></p><p class="note" style="margin:0">点灯している電球が多いほど、講義と研究の関連度が深いことを表します。各つながりの「根拠を見る」で、何をもとに判断したかを確認できます。</p></div></section><section class="ab"><h2 class="sec-t">つながりの決め方</h2><div class="card"><p style="margin:0 0 8px">教員ページや履修検索などの公開情報をもとに、AIで講義と研究室のつながりを判定する設計です。</p><p class="note" style="margin:0">根拠は「公式情報」と「AIによる説明」に分けて表示します。</p></div></section><section class="ab"><h2 class="sec-t" style="font-size:20px">このサイトでしないこと</h2><div class="card no-do"><p style="margin:0 0 10px;font-size:18px;line-height:1.7;font-weight:700;color:var(--ink)">講義の詳しい内容は<span class="hl">シラバス</span>、時間割の組み方は<span class="hl">Dotto</span>で確認してください。</p><p style="margin:0;font-size:16px;line-height:1.7;font-weight:700;color:var(--ink)">CoToLabは、研究室と講義の「<span class="hl">つながり</span>」がわかることに絞っています。</p></div></section>'}
-function vPlan(){var x=lab(cur),h='<h1>履修計画</h1><div class="card" style="background:var(--accbg)"><strong>参考としてご覧ください</strong><p class="note" style="margin:4px 0 0;color:var(--ink)">研究室とのつながりをもとにした目安です。講義の詳しい内容はシラバスで、時間割の組み方はDottoで確認してください。関連度は、点灯している電球が多いほど深いことを表します。</p></div><div class="row"><label for="sel">目指す研究室</label><select id="sel">';
+function vAbout(){return '<section class="hero" aria-label="CoToLabの紹介"><h1 class="hero-t">CoToLab<small>コトラボ</small></h1><p class="hero-s">受ける意味を感じない講義、<br>研究室につながってるかも。</p><p class="hero-d2"><span style="display:inline-block">未来大の講義が、</span><span style="display:inline-block">どの研究室につながるか調べられます。</span><br><span style="display:inline-block">講義名を選ぶだけ。</span><span style="display:inline-block">根拠も見られます。</span></p></section>'+'<section class="ab"><h2 class="sec-t">できること</h2><div class="ab-g"><button class="pick k-crs" data-go="courses"><strong>講義から探す</strong><div class="note">講義を選ぶと、その講義がつながる研究室が出ます。受ける意義を知りたいときに。</div></button><button class="pick k-lab" data-go="labs"><strong>研究室から探す</strong><div class="note">研究室を選ぶと、つながる講義と、所属学生が履修した選択科目が出ます。分野や教授名でも探せます。</div></button><button class="pick" data-go="plan"><strong>履修計画(参考)</strong><div class="note">目指す研究室に向けた、学年ごとの講義の流れを見られます。</div></button></div></section><section class="ab"><h2 class="sec-t">関連度の見かた</h2><div class="card"><p class="rvs"><span class="rv"><span class="bs">'+fl(3)+'</span>とても深い</span><span class="rv"><span class="bs">'+fl(2)+'</span>深い</span><span class="rv"><span class="bs">'+fl(1)+'</span>ある</span></p><p class="note" style="margin:0">つながっている四角(ノード)が多いほど、講義と研究の関連度が深いことを表します。各つながりの「根拠を見る」で、何をもとに判断したかを確認できます。</p></div></section><section class="ab"><h2 class="sec-t">つながりの決め方</h2><div class="card"><p style="margin:0 0 8px">教員ページや履修検索などの公開情報をもとに、AIで講義と研究室のつながりを判定する設計です。</p><p class="note" style="margin:0">根拠は「公式情報」と「AIによる説明」に分けて表示します。</p></div></section><section class="ab"><h2 class="sec-t" style="font-size:20px">このサイトでしないこと</h2><div class="card no-do"><p style="margin:0 0 10px;font-size:18px;line-height:1.7;font-weight:700;color:var(--ink)">講義の詳しい内容は<span class="hl">シラバス</span>、時間割の組み方は<span class="hl">Dotto</span>で確認してください。</p><p style="margin:0;font-size:16px;line-height:1.7;font-weight:700;color:var(--ink)">CoToLabは、研究室と講義の「<span class="hl">つながり</span>」がわかることに絞っています。</p></div></section>'}
+function vPlan(){var x=lab(cur),h='<h1>履修計画</h1><div class="row"><label for="sel">目指す研究室</label><select id="sel">';
 L.forEach(function(y){h+='<option value="'+y.id+'"'+(y.id===cur?' selected':'')+'>'+y.n+'('+fa(y).join('・')+')</option>'});
-h+='</select></div><div class="card k-lab hub plan-hub"><div class="row"><span class="kind k-lab">研究室</span><strong style="font-size:18px">'+x.n+'</strong></div></div><div class="cols">';
+h+='</select></div><div class="card k-lab hub plan-hub"><div class="row"><span class="kind k-lab">研究室</span><strong style="font-size:18px">'+x.n+'</strong>'+ro(x.n)+'</div></div><div class="cols">';
 [['1年生','',1],['2年生','',2],['3年以降','',3],['学年は要確認','',0]].forEach(function(c){
 if(c[2]===0&&!x.ls.some(function(l){return C[l.c].g===0}))return;h+='<div><h2 class="yr">'+c[0]+'</h2>';var n=0;
 x.ls.slice().sort(function(a,b){return a.t-b.t}).forEach(function(l){var k=C[l.c];if(k.g===c[2]){n++;h+='<div class="node n'+l.t+'"><div class="card k-crs"><div class="row"><strong><a class="go" href="#courses-'+l.c+'">'+k.n+'</a></strong><span class="tier t'+l.t+'">'+T[l.t]+'</span></div><div>'+term(k.t)+'</div><div>'+l.w+'</div></div></div>'}});
 if(!n)h+='<div class="note">該当する講義はありません。</div>';h+='</div>'});return h+'</div>'}
-function draw(){window.scrollTo(0,0);var raw=(location.hash||'#courses').slice(1),p=raw.split('-'),r=p[0],id=p.slice(1).join('-');if(['labs','courses','plan','about'].indexOf(r)<0)r='courses';
+function draw(){window.scrollTo(0,0);var raw=(location.hash||'#about').slice(1),p=raw.split('-'),r=p[0],id=p.slice(1).join('-');if(['labs','courses','plan','about'].indexOf(r)<0)r='about';
 ['labs','courses','plan'].forEach(function(k){var a=document.getElementById('n-'+k);if(k===r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});var lg=document.getElementById('logo');if(r==='about')lg.setAttribute('aria-current','page');else lg.removeAttribute('aria-current');
-document.getElementById('app').innerHTML=(r==='labs'?vLabs(id):r==='courses'?vCourses(id):r==='about'?vAbout():vPlan())+'<p class="note" style="margin:48px 0 0;line-height:1.7;text-wrap:balance">※大学内課題用の試作サイトであり、大学の公式サイトではありません。<br>講義や研究室の情報は架空のものが多分に含まれます。</p>';
-var s=document.getElementById('sel');if(s)s.onchange=function(){cur=s.value;draw()}}
+document.getElementById('app').innerHTML=(r==='labs'?vLabs(id):r==='courses'?vCourses(id):r==='about'?vAbout():vPlan()+'<div class="noterow">'+'<button type="button" class="noteb" data-note="1">ⓘ 注意書き</button>'+'</div>')+'<p class="note" style="margin:48px 0 0;line-height:1.7;text-wrap:balance">※大学内課題用の試作サイトであり、大学の公式サイトではありません。<br>講義や研究室の情報は架空のものが多分に含まれます。</p>';
+var s=document.getElementById('sel');if(s)s.onchange=function(){cur=s.value;lastR='plan';draw()};
+closeNote();if(r==='plan'&&lastR!=='plan')showNote();lastR=r;moveInd()}
+function moveInd(){var n=document.querySelector('nav');if(!n)return;var i=n.querySelector('.nind');if(!i){i=document.createElement('span');i.className='nind';i.setAttribute('aria-hidden','true');n.appendChild(i)}var a=n.querySelector('a[aria-current="page"]');if(!a){i.style.opacity=0;return}i.style.opacity=1;i.style.width=a.offsetWidth+'px';i.style.transform='translateX('+a.offsetLeft+'px)'}
+window.addEventListener('resize',moveInd);window.addEventListener('load',function(){var i=document.querySelector('.nind');if(i){i.style.transition='none';moveInd();void i.offsetWidth;i.style.transition=''}});
+var lastR='';
+var noteOff=false;try{noteOff=localStorage.getItem('cotolab_note_off')==='1'}catch(e){}
+function closeNote(){var o=document.getElementById('noteov');if(o){var c=o.querySelector('#noteoff');if(c&&c.checked){noteOff=true;try{localStorage.setItem('cotolab_note_off','1')}catch(e){}}o.remove();document.removeEventListener('keydown',noteKey)}}
+function noteKey(e){if(e.key==='Escape')closeNote()}
+function showNote(force){if(noteOff&&force!==true)return;if(document.getElementById('noteov'))return;var o=document.createElement('div');o.id='noteov';o.className='noteov';o.innerHTML='<div class="notebox" role="dialog" aria-modal="true" aria-labelledby="notet"><button type="button" class="notex" aria-label="閉じる">×</button><strong id="notet">参考としてご覧ください</strong><p>研究室とのつながりをもとにした目安です。講義の詳しい内容はシラバスで、時間割の組み方はDottoで確認してください。関連度は、つながっている四角(ノード)が多いほど深いことを表します。</p><label class="noteoffl"><input type="checkbox" id="noteoff"> 今後表示しない</label><button type="button" class="noteok">閉じる</button></div>';document.body.appendChild(o);o.addEventListener('click',function(e){if(e.target===o||e.target.closest('.notex,.noteok'))closeNote()});document.addEventListener('keydown',noteKey);o.querySelector('.noteok').focus()}
 document.getElementById('app').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-if(b.dataset.lab){location.hash='#labs-'+b.dataset.lab}else if(b.dataset.c){location.hash='#courses-'+b.dataset.c}else if(b.dataset.go){location.hash='#'+b.dataset.go}else if(b.dataset.f){ff=b.dataset.f;draw();var q2=document.getElementById('lq');if(q2)q2.blur()}});
+if(b.dataset.note){showNote(true)}else if(b.dataset.lab){location.hash='#labs-'+b.dataset.lab}else if(b.dataset.c){location.hash='#courses-'+b.dataset.c}else if(b.dataset.go){location.hash='#'+b.dataset.go}else if(b.dataset.f){ff=b.dataset.f;draw();var q2=document.getElementById('lq');if(q2)q2.blur()}});
 document.getElementById('app').addEventListener('input',function(e){if(e.target.id==='cq'){cq=e.target.value;var el=document.getElementById('clist');if(el)el.innerHTML=clist()}else if(e.target.id==='lq'){lq=e.target.value;var el2=document.getElementById('llist');if(el2)el2.innerHTML=llist()}});
 window.addEventListener('hashchange',draw);draw();
 </script>
