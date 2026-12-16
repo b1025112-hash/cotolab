@@ -55,7 +55,6 @@ details.src summary{font-size:12px;color:var(--sub);cursor:pointer;padding:6px 0
 .kind{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap;color:var(--ink)}.kind.k-lab{background:var(--labbg)}.kind.k-crs{background:var(--crsbg)}
 .card.k-lab,button.pick.k-lab{border-left:6px solid var(--lab)}.card.k-crs,button.pick.k-crs{border-left:6px solid var(--crs)}
 .sec-t.c-lab{border-left-color:var(--lab)}.sec-t.c-crs{border-left-color:var(--crs)}
-
 .cta{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer}
 @media (max-width:760px){
 .bar{padding:0 16px;gap:0}
@@ -66,7 +65,6 @@ nav a[aria-current="page"]{border-top-color:var(--acc)}
 main{padding:24px 20px calc(96px + env(safe-area-inset-bottom,0px))}
 h1{font-size:20px}
 }
-
 #app{counter-reset:rd}
 .card{position:relative}
 .node{position:relative;margin-left:44px;display:flow-root}
@@ -82,7 +80,6 @@ h1{font-size:20px}
 h2.yr{margin:0 0 16px}
 @media (max-width:480px){.node{margin-left:32px}.node::before,.node::after{left:-18px}}
 @media (max-width:760px){.cols{padding-top:0}.cols::before,.cols::after,.cols>div::before{display:none}.plan-hub{margin-bottom:16px}}
-
 /* ===== 案A 基板・配線回路風(極端版) ===== */
 :root{--bg:#E4ECE6;--card:#FAFCF9;--ink:#10261D;--sub:#46604F;--line:#8FB09B;--chip:#D5E3D9;--trace:#B07A1E;--grid:rgba(20,110,80,.09);--grid2:rgba(20,110,80,.18);--sh:rgba(16,38,29,.22)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1F18;--card:#11302A;--ink:#E2F1E8;--sub:#9CBBA9;--line:#2D6350;--chip:#1B4538;--trace:#E0AE4F;--grid:rgba(120,220,170,.07);--grid2:rgba(120,220,170,.14);--sh:rgba(0,0,0,.5)}}
@@ -124,7 +121,6 @@ h2.yr{display:inline-block;padding:6px 18px;font-size:15px;letter-spacing:.06em;
 .card:has(.go):hover{background:var(--chip)}
 .card:has(.go):hover .go{color:var(--trace)}
 details.src summary{position:relative;z-index:2}details.src>div,details.src>p{position:relative;z-index:2}
-
 details.src summary{display:inline-flex;align-items:center;gap:6px;list-style:none;font-size:13px;color:var(--ink);cursor:pointer;min-height:36px;box-sizing:border-box;padding:0 14px;border:2px solid var(--line);background:var(--card);position:relative;z-index:2}
 details.src summary::-webkit-details-marker{display:none}
 details.src summary::before{content:"\25B8";font-size:12px;color:var(--trace)}
@@ -136,7 +132,6 @@ details.src[open] summary:hover{background:var(--chip);box-shadow:none}
 details.src[open]>.row{border-left:4px solid var(--trace);padding-left:12px;margin-top:10px!important}
 .card:has(.go):has(details.src summary:hover){background:var(--card)}
 .card:has(.go):has(details.src summary:hover) .go{color:inherit}
-
 .hero{position:relative;border:1px solid var(--line);border-top:4px solid var(--acc);background-color:var(--card);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;padding:40px 36px;margin:0 0 48px}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--card) 35%,transparent 100%);opacity:.92;pointer-events:none}
 .hero>*{position:relative}
@@ -163,9 +158,7 @@ details.src[open]>.row{border-left:4px solid var(--trace);padding-left:12px;marg
 .card.no-do{border:3px solid var(--trace);border-left:10px solid var(--trace);background:var(--chip);padding:20px 22px}.card.no-do p{text-wrap:balance}.hl{white-space:nowrap;background:linear-gradient(transparent 62%,var(--accbg) 62%);color:var(--acc)}
 .rvs{display:flex;flex-wrap:wrap;gap:12px 40px;margin:0 0 16px}.bs{display:inline-flex;align-items:center}.rv{display:inline-flex;align-items:center;gap:14px;white-space:nowrap}
 @media (max-width:720px){.ab-g{grid-template-columns:1fr}.rvs{flex-direction:column;gap:12px}}
-
 #app p,#app .note,#app .card div,#app summary,#app li,#app h1,#app h2{text-wrap:pretty;word-break:auto-phrase;line-break:strict}
-
 /* ===== プレビュー:枠なしリスト ===== */
 body{background-image:none;background:var(--card)}
 button.pick,.node .card{position:relative;display:block;width:100%;box-sizing:border-box;border:0;border-bottom:1px solid rgba(120,70,72,.22);border-left:0;border-radius:0;background:transparent;padding:16px 8px 16px 48px;text-align:left}
@@ -190,7 +183,6 @@ button.pick>.kind,.node .card .kind{position:absolute;width:1px;height:1px;overf
 .tm,.tm.y,.tm.req,.tm.opt,.tm.chk{background:none;border:0;padding:0;color:var(--sub);font-weight:700}
 .term{display:inline-flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
 .tier,.tier.t0,.tier.t1,.tier.t2{background:none;border:0;padding:0;color:var(--ink)}
-
 /* ===== 全体の枠を消す ===== */
 .card,.hero,.hub,.hnode,.no-do,.card.no-do,button.pick.k-crs,button.pick.k-lab,.card.k-crs,.card.k-lab{border-top:0;border-right:0;border-left:0}
 .hero{border:0;background-image:none;background-color:transparent;padding:8px 0 24px}
@@ -363,7 +355,7 @@ h2.sec-t{font-size:22px}
 <nav aria-label="メニュー"><a href="#courses" id="n-courses">講義から探す</a><a href="#labs" id="n-labs">研究室から探す</a><a href="#plan" id="n-plan">履修計画</a></nav></div></header>
 <main id="app"></main>
 <script>
-var C={la:{n:'線形代数1-GHIJKL',g:1,t:'1年後期 必修:複雑系,知能システム 選択'},pr:{n:'プログラミング演習1-ABCDEF',g:1,t:'1年前期 必修:情報システム,情報デザイン 選択'},st:{n:'確率・統計',g:2,t:'2年前期 選択'},im:{n:'画像情報処理2-EFGHI',g:2,t:'2年後期 選択'},cg:{n:'認知科学入門',g:2,t:'2年前期 選択'},ml:{n:'機械学習3-GHI',g:3,t:'3年 選択'},pj:{n:'プロジェクト学習',g:3,t:'3年 必修:全コース'},ie:{n:'情報表現入門',g:1,t:'1年前期 必修:全コース'},d2:{n:'情報デザインII',g:2,t:'2年後期 第4Q'},dp:{n:'情報デザイン演習II',g:2,t:'2年後期 第4Q'},cs:{n:'認知科学',g:1,t:'1〜4年前期'},hi:{n:'ヒューマンインタフェース3',g:3,t:'3年前期'},hp:{n:'ヒューマンインタフェース演習3',g:3,t:'3年前期'},sp:{n:'インタラクティブシステム特論II',g:3,t:'大学院(M1,2)'},nw:{n:'コンピュータネットワーク2-ABCD',g:2,t:'2年後期 選択'},ai:{n:'人工知能入門2-GHI',g:2,t:'2年前期 選択'},cx:{n:'複雑系入門1-JKL',g:1,t:'1年後期 必修:複雑系 選択'},mk:{n:'モデル化と要求開発',g:3,t:'3年'},sd:{n:'ソフトウェア設計論',g:3,t:'3年'},ip:{n:'情報処理演習I',g:2,t:'2年'},ep:{n:'enPiT科目',g:3,t:'3年 選択'},ic:{n:'ICTデザイン通論',g:3,t:'大学院'},gd:{n:'現代デザイン論',g:1,t:'1〜4年'},ds:{n:'データ構造とアルゴリズム2-ABCD',g:2,t:'2年前期 必修:情報システム 選択'},dd:{n:'デザイン基礎演習1-EF',g:1,t:'1年後期 必修:情報デザイン 選択'},mm:{n:'数理モデル論2-JKL',g:2,t:'2年前期 必修:複雑系 選択'},rb:{n:'ロボット工学入門2-GHI',g:2,t:'2年後期 選択'},se:{n:'ソフトウェア工学入門2-ABCD',g:2,t:'2年前期 必修:情報システム 選択'},os:{n:'オペレーティングシステム2-ABCD',g:2,t:'2年後期 必修:情報システム 選択'},db:{n:'データベース',g:2,t:'2年前期 選択'},sc:{n:'セキュリティ基礎2-ABCD',g:2,t:'2年後期 選択'},io:{n:'IoTシステム入門2-ABCDGHI',g:2,t:'2年前期 選択'},gx:{n:'グラフィックデザイン演習1-EF',g:1,t:'1年前期 必修:情報デザイン 選択'},ix:{n:'インタラクションデザイン2-EF',g:2,t:'2年前期 必修:情報デザイン 選択'},av:{n:'音響・映像表現2-EF',g:2,t:'2年後期 選択'},de:{n:'微分方程式1-JKL',g:1,t:'1年後期 必修:複雑系 選択'},ns:{n:'ネットワーク科学入門2-JKL',g:2,t:'2年前期 選択'},kr:{n:'知識表現と推論2-GHI',g:2,t:'2年後期 必修:知能システム 選択'},pa:{n:'パターン認識2-GHIJKL',g:2,t:'2年後期 選択'},ir:{n:'情報リテラシー',g:1,t:'1年前期 必修:全コース'},mb:{n:'数学基礎',g:1,t:'1年前期 必修:全コース'},dsn:{n:'データサイエンス入門',g:1,t:'1年後期 選択'},is:{n:'インタラクティブシステム3',g:3,t:'3年'},am:{n:'人工知能とメディア3',g:3,t:'3年'},iy:{n:'インタラクティブシステム通論',g:3,t:'大学院(M1,2)'}};
+var C={la:{n:'線形代数1-GHIJKL',g:1,t:'1年後期 必修:複雑系,知能システム 選択'},pr:{n:'プログラミング演習1-ABCDEF',g:1,t:'1年前期 必修:情報システム,情報デザイン 選択'},st:{n:'確率・統計',g:2,t:'2年前期 選択'},im:{n:'画像情報処理2-EFGHI',g:2,t:'2年後期 選択'},cg:{n:'認知科学入門',g:2,t:'2年前期 選択'},ml:{n:'機械学習3-GHI',g:3,t:'3年 選択'},pj:{n:'プロジェクト学習',g:3,t:'3年 必修:全コース'},ie:{n:'情報表現入門',g:1,t:'1年前期 必修:全コース'},d2:{n:'情報デザインII',g:2,t:'2年後期 第4Q'},dp:{n:'情報デザイン演習II',g:2,t:'2年後期 第4Q'},cs:{n:'認知科学',g:1,t:'1〜4年前期'},hi:{n:'ヒューマンインタフェース3',g:3,t:'3年前期'},hp:{n:'ヒューマンインタフェース演習3',g:3,t:'3年前期'},nw:{n:'コンピュータネットワーク2-ABCD',g:2,t:'2年後期 選択'},ai:{n:'人工知能入門2-GHI',g:2,t:'2年前期 選択'},cx:{n:'複雑系入門1-JKL',g:1,t:'1年後期 必修:複雑系 選択'},mk:{n:'モデル化と要求開発',g:3,t:'3年'},sd:{n:'ソフトウェア設計論',g:3,t:'3年'},ip:{n:'情報処理演習I',g:2,t:'2年'},ep:{n:'enPiT科目',g:3,t:'3年 選択'},gd:{n:'現代デザイン論',g:1,t:'1〜4年'},ds:{n:'データ構造とアルゴリズム2-ABCD',g:2,t:'2年前期 必修:情報システム 選択'},dd:{n:'デザイン基礎演習1-EF',g:1,t:'1年後期 必修:情報デザイン 選択'},mm:{n:'数理モデル論2-JKL',g:2,t:'2年前期 必修:複雑系 選択'},rb:{n:'ロボット工学入門2-GHI',g:2,t:'2年後期 選択'},se:{n:'ソフトウェア工学入門2-ABCD',g:2,t:'2年前期 必修:情報システム 選択'},os:{n:'オペレーティングシステム2-ABCD',g:2,t:'2年後期 必修:情報システム 選択'},db:{n:'データベース',g:2,t:'2年前期 選択'},sc:{n:'セキュリティ基礎2-ABCD',g:2,t:'2年後期 選択'},io:{n:'IoTシステム入門2-ABCDGHI',g:2,t:'2年前期 選択'},gx:{n:'グラフィックデザイン演習1-EF',g:1,t:'1年前期 必修:情報デザイン 選択'},ix:{n:'インタラクションデザイン2-EF',g:2,t:'2年前期 必修:情報デザイン 選択'},av:{n:'音響・映像表現2-EF',g:2,t:'2年後期 選択'},de:{n:'微分方程式1-JKL',g:1,t:'1年後期 必修:複雑系 選択'},ns:{n:'ネットワーク科学入門2-JKL',g:2,t:'2年前期 選択'},kr:{n:'知識表現と推論2-GHI',g:2,t:'2年後期 必修:知能システム 選択'},pa:{n:'パターン認識2-GHIJKL',g:2,t:'2年後期 選択'},ir:{n:'情報リテラシー',g:1,t:'1年前期 必修:全コース'},mb:{n:'数学基礎',g:1,t:'1年前期 必修:全コース'},dsn:{n:'データサイエンス入門',g:1,t:'1年後期 選択'},is:{n:'インタラクティブシステム3',g:3,t:'3年'},am:{n:'人工知能とメディア3',g:3,t:'3年'}};
 function fl(n){var xs=[6,22,38],h='<svg class="fl ndg" viewBox="0 0 44 16" aria-hidden="true">';for(var i=0;i<2;i++){var on=i<n-1;h+='<line x1="'+(xs[i]+4.5)+'" y1="8" x2="'+(xs[i+1]-4.5)+'" y2="8" stroke="currentColor" stroke-width="2" '+(on?'':'stroke-dasharray="2 2" opacity=".35"')+'/>'}for(var k=0;k<3;k++){var o=k<n;h+='<rect x="'+(xs[k]-4)+'" y="4" width="8" height="8" '+(o?'fill="currentColor" stroke="currentColor"':'fill="none" stroke="currentColor" opacity=".4"')+' stroke-width="1.6"/>'}return h+'</svg>'}
 var T=['<span aria-hidden="true">関連度:'+fl(3)+'</span><span class="sr">関連度がとても深い</span>','<span aria-hidden="true">関連度:'+fl(2)+'</span><span class="sr">関連度が深い</span>','<span aria-hidden="true">関連度:'+fl(1)+'</span><span class="sr">関連度がある</span>'];
 var SRC={o:'公式情報',a:'AIによる一般的な説明',n:'確認できません'};
@@ -375,14 +367,14 @@ var L=[
 {c:'ie',t:1,w:'情報を表現して伝える基本が、研究室で扱う「情報デザイン」の入口になると考えられます。',s:'a',r:'教員ページ(担当科目)'},
 {c:'cs',t:1,w:'人が情報をどう見て理解するかという認知の考え方が、研究室の「知覚認知心理を生かした」研究(楽譜を読むときの頭の働きに着目した研究など)の土台になると考えられます。',s:'a',r:'論文(情報処理学会論文誌)'},
 {c:'hi',t:0,w:'人にとって使いやすい操作画面を設計する考え方が、研究室の「UI/UX」の研究につながると考えられます。',s:'a',r:'教員ページ(担当科目)'},
-{c:'sp',t:2,w:'大学院で扱う人と対話するシステムの発展的な内容が、この研究室の先で進む研究の広がりを知る手がかりになると考えられます。',s:'a',r:'履修検索(担当教員)'}],
+],
 hist:[['情報デザインII',75],['情報デザイン演習II',70],['認知科学',55],['ヒューマンインタフェース3',45],['ヒューマンインタフェース演習3',40],['情報表現入門',30],['確率・統計',35]],links:[['公立はこだて未来大学 教員ページ','https://www.fun.ac.jp/faculty/takegawa-yoshinari/'],['個人サイト','https://xfuture.info/'],['Google Scholar','https://scholar.google.co.jp/citations?user=-7gmVdIAAAAJ&hl=ja']]},
 {id:'d',n:'伊藤恵 研究室',real:1,f:['情報アーキテクチャ','高度ICT'],th:'ソフトウェア開発の改善とICT技術者教育を通して、使い物になるシステムを増やす研究',tags:['ソフトウェア工学','教育システム情報学','観光情報学'],ls:[
 {c:'mk',t:0,w:'利用者の要望を整理してモデルに表す方法が、研究室の「ソフトウェア開発の改善」の最初の段階にあたる要求開発の研究につながると考えられます。',s:'a',r:'教員ページ'},
 {c:'sd',t:0,w:'システムの構造を決める設計の考え方が、研究室が目指す「使い物になるシステム」を作る開発手法の改善につながると考えられます。',s:'a',r:'教員ページ(担当科目)'},
 {c:'ip',t:1,w:'プログラムを書く基本の演習が、研究室の「ICT技術者教育」で扱うプログラミング教育の現場にあたると考えられます。',s:'a',r:'教員ページ(担当科目)'},
 {c:'ep',t:1,w:'チームで開発を進める実践的な学びが、研究室の「開発プロジェクトの改善」の研究とつながると考えられます。',s:'a',r:'教員ページ(担当科目)'},
-{c:'ic',t:2,w:'大学院で扱うICTの設計の広い見方が、研究室の先にあるシステム開発や技術者教育の研究とつながると考えられます。',s:'a',r:'教員ページ(担当科目)'}],
+],
 hist:[['モデル化と要求開発',80],['ソフトウェア設計論',75],['ソフトウェア工学入門2-ABCD',60],['情報処理演習I',50],['enPiT科目',45],['データベース',35],['確率・統計',25]],links:[['公立はこだて未来大学 教員ページ','https://www.fun.ac.jp/faculty/ito-kei/'],['Research Map','https://researchmap.jp/read0056520'],['個人サイト','https://www.keilab.net/']]},
 {id:'e',n:'長田純一 研究室',real:1,f:'メディアデザイン',th:'ソーシャルロボットのUI/UXデザインと、共創による未来ビジョンデザインの研究',tags:['情報デザイン','ソーシャルロボットデザイン','共創ビジョンデザイン','UIUXデザイン','サービスデザイン'],ls:[
 {c:'d2',t:0,w:'情報を整理して伝えるデザインの考え方が、研究室の「UI/UXデザイン」や、人に伝わるロボットの見せ方につながると考えられます。',s:'a',r:'教員ページ・履修検索'},
@@ -394,7 +386,6 @@ hist:[['モデル化と要求開発',80],['ソフトウェア設計論',75],['�
 {c:'is',t:0,w:'人と対話するシステムの作り方が、研究室の「感情を扱うエージェント」をVRの中で動かす研究の土台になると考えられます。',s:'a',r:'教員ページ・履修検索'},
 {c:'am',t:0,w:'人工知能をメディアでどう使うかを学ぶ内容が、研究室の「人工知能」を使ったエージェントやメタバースの研究につながると考えられます。',s:'a',r:'教員ページ'},
 {c:'hi',t:1,w:'画面や操作の設計の考え方が、研究室の「ヒューマン・エージェント・インタラクション」につながると考えられます。',s:'a',r:'履修検索・教員ページ'},
-{c:'iy',t:2,w:'大学院で扱う対話型システムの広い見取り図が、研究室に進んだあとの研究の位置づけを考える手がかりになると考えられます。',s:'a',r:'教員ページ・履修検索'},
 {c:'ie',t:2,w:'情報を表現して伝える基本が、研究室の「説得技術」で、相手に伝わる見せ方を考える入口になると考えられます。',s:'a',r:'履修検索(担当教員)'},
 {c:'gd',t:2,w:'デザインを広く捉える見方が、研究室の「インタラクティブ・デジタルストーリーテリング」など、物語で伝える研究の手がかりになると考えられます。',s:'a',r:'教員ページ'}],hist:[['インタラクティブシステム3',80],['人工知能とメディア3',70],['ヒューマンインタフェース3',55],['認知科学',45],['情報表現入門',30]],links:[['公立はこだて未来大学 教員ページ','https://www.fun.ac.jp/faculty/sumi-kaoru/'],['研究室ホームページ','https://kaoru-sumi.github.io/ja/lab/'],['Research Map','https://researchmap.jp/kaorusumi?lang=ja'],['Google Scholar','https://scholar.google.com/citations?hl=ja&user=6D0WgUMAAAAJ&view_op=list_works&sortby=pubdate']]},
 {id:'b',n:'青木遥人 研究室',f:'メディアデザイン',th:'デザインの基礎を土台に、人が使いやすい操作画面を設計して評価する研究',tags:['ヒューマンインタフェース','デザイン基礎','認知科学'],ls:[
