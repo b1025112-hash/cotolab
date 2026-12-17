@@ -223,7 +223,6 @@ button.pick[aria-pressed="true"]{box-shadow:none}
 .fl.ndg{width:42px;height:15px;margin-left:6px;vertical-align:-2px;color:var(--acc)}
 .noteov{position:fixed;top:72px;right:16px;z-index:50;pointer-events:none;width:calc(100% - 32px);max-width:360px}
 .notebox{box-sizing:border-box;position:relative;pointer-events:auto;background:var(--card);color:var(--ink);width:100%;padding:18px 20px 14px;border:1px solid #E3C9CB;border-radius:10px;box-shadow:0 6px 24px rgba(60,20,24,.18);text-wrap:pretty;animation:noteIn .28s ease}
-.notebox::before{content:"";position:absolute;top:-8px;right:28px;width:14px;height:14px;background:var(--card);border-left:1px solid #E3C9CB;border-top:1px solid #E3C9CB;transform:rotate(45deg)}
 @keyframes noteIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.notebox{animation:none}}
 @media (max-width:720px){.noteov{top:60px;right:12px;width:calc(100% - 24px)}}
