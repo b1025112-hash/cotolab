@@ -1,0 +1,16 @@
+{
+  "name": "CoToLab（コトラボ）",
+  "short_name": "CoToLab",
+  "description": "未来大の講義が、どの研究室につながるか調べられます。",
+  "lang": "ja",
+  "start_url": "./#about",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#B94047",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
