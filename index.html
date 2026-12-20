@@ -31,6 +31,7 @@ nav a[aria-current="page"]{color:var(--ink);font-weight:700;border-bottom-color:
 main{max-width:1040px;margin:0 auto;padding:32px 24px 72px}
 .note{font-size:12px;color:var(--sub)}
 .back{display:inline-block;min-height:44px;line-height:44px;color:var(--acc);text-decoration:none;font-weight:700;font-size:14px}
+button.backb{background:none;border:0;padding:0;margin-right:18px;font-family:inherit;cursor:pointer}
 h1{font-size:22px;margin:4px 0 24px}
 h2{font-size:15px;margin:20px 0 10px}
 .grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px}
@@ -534,9 +535,11 @@ h+='<div class="card k-lab hub plan-hub"><div class="row"><span class="kind k-la
 if(c[2]===0&&!x.ls.some(function(l){return C[l.c].g===0}))return;h+='<div><h2 class="yr">'+c[0]+'</h2>';var n=0;
 x.ls.slice().sort(function(a,b){return a.t-b.t}).forEach(function(l){var k=C[l.c];if(k.g===c[2]){n++;h+='<div class="node n'+l.t+'"><div class="card k-crs"><div class="row"><strong><a class="go" href="#courses-'+l.c+'">'+k.n+'</a></strong><span class="tier t'+l.t+'">'+T[l.t]+'</span></div><div>'+term(k.t)+'</div><div>'+l.w+'</div></div></div>'}});
 if(!n)h+='<div class="note">該当する講義はありません。</div>';h+='</div>'});return h+'</div>'}
+var dstk=[];function isDet(h){return /^#(labs|courses)-.+/.test(h)}
 function draw(){window.scrollTo(0,0);var raw=(location.hash||'#about').slice(1),p=raw.split('-'),r=p[0],id=p.slice(1).join('-');if(['labs','courses','plan','about','info'].indexOf(r)<0)r='about';
 ['labs','courses','plan'].forEach(function(k){var a=document.getElementById('n-'+k);if(k===r)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});var lg=document.getElementById('logo');if(r==='about')lg.setAttribute('aria-current','page');else lg.removeAttribute('aria-current');
 document.getElementById('app').innerHTML=(r==='labs'?vLabs(id):r==='courses'?vCourses(id):r==='about'?vAbout():r==='info'?vInfo():vPlan()+'<div class="noterow">'+'<button type="button" class="noteb" data-note="1">ⓘ 注意書き</button>'+'</div>')+'<p class="note foot-l"><a href="#info">運営者・利用規約・プライバシー</a></p>';
+var bk=document.querySelector('#app a.back');var hh=location.hash;if(!isDet(hh))dstk=[];else if(dstk.length>1&&dstk[dstk.length-2]===hh)dstk.pop();else if(dstk[dstk.length-1]!==hh)dstk.push(hh);if(bk&&dstk.length>1){bk.insertAdjacentHTML('beforebegin','<button type="button" class="back backb" onclick="history.back()">← 一つ前に戻る</button> ')}
 var s=document.getElementById('sel');if(s)s.onchange=function(){cur=s.value;lastR='plan';draw()};
 closeNote();if(r==='plan'&&lastR!=='plan')showNote();lastR=r;moveInd()}
 function moveInd(){var n=document.querySelector('nav');if(!n)return;var i=n.querySelector('.nind');if(!i){i=document.createElement('span');i.className='nind';i.setAttribute('aria-hidden','true');n.appendChild(i)}var a=n.querySelector('a[aria-current="page"]');if(!a){i.style.opacity=0;return}i.style.opacity=1;i.style.width=a.offsetWidth+'px';i.style.transform='translateX('+a.offsetLeft+'px)'}
