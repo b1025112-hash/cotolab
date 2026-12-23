@@ -555,7 +555,8 @@ if(!n)h+='<div class="note">該当する講義はありません。</div>';h+='<
 var dstk=[],fwd=0;function goBack(){if(dstk.length>1)location.hash=dstk[dstk.length-2]}document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('#app')&&!ev.target.closest('.backb'))fwd=1},true);function isDet(h){return /^#(labs|courses)-.+/.test(h)}
 var RELW=['とても深い','深い','ある'];var DV={};var JL={ok:'正しい',fix:'要訂正',del:'削除'};
 function dvg(l,r,f){return ((DV[l]||{})[r]||{})[f]||''}
-function dvRad(l,r,f,opts){var o='';opts.forEach(function(v){o+='<label style="display:block;white-space:nowrap;cursor:pointer"><input type="radio" name="dv-'+l+'-'+r+'-'+f+'" data-dv="'+l+'|'+r+'|'+f+'" value="'+v+'"'+(dvg(l,r,f)===v?' checked':'')+'> '+JL[v]+'</label>'});return o}
+function dvRad(l,r,f,opts){var o='';opts.forEach(function(v){o+='<label style="display:block;white-space:nowrap;cursor:pointer"><input type="radio" name="dv-'+l+'-'+r+'-'+f+'" data-dv="'+l+'|'+r+'|'+f+'" value="'+v+'"'+(dvg(l,r,f)===v?' checked':'')+'> '+JL[v]+'</label>'});o+='<button type="button" onclick="dvClr(\''+l+'\','+r+',\''+f+'\')" style="margin-top:2px;padding:0;border:0;background:none;color:#8A6A6D;font-size:12px;text-decoration:underline;cursor:pointer">選択を消す</button>';return o}
+function dvClr(l,r,f){if(DV[l]&&DV[l][r])delete DV[l][r][f];var q=document.querySelectorAll('input[name="dv-'+l+'-'+r+'-'+f+'"]');for(var i=0;i<q.length;i++)q[i].checked=false;dvUpd()}
 function dvRes(x){var t='【CoToLab. 掲載内容の確認結果】'+x.n+'\n';var any=0,n=0;var P=function(k){return dvg(x.id,'intro',k)};
 var a='';var pl=function(lbl,v){return v?'　'+lbl+':'+JL[v]+'\n':''};
 var b='';x.ls.forEach(function(l,i){var c=dvg(x.id,i,'c'),k=dvg(x.id,i,'k'),s2=dvg(x.id,i,'s'),m=dvg(x.id,i,'m');if(!c&&!k&&!s2&&!m)return;n++;if(c==='fix'||k&&k!=='ok'||s2&&s2!=='ok'||m)any++;b+='・'+C[l.c].n+'\n'+pl('講義の情報(科目名・学年・必修/選択)',c)+pl('つながり(この講義をこの研究室に結びつけること)',k)+pl('つながりの説明文',s2)+(m?'　メモ:'+m+'\n':'')});
