@@ -489,7 +489,14 @@ hist:[['デザイン基礎演習1-EF',85],['グラフィックデザイン演習
 {c:'pa',t:1,w:'データから特徴を見つける考え方が、判断の材料を集める場面で使われると考えられます。',s:'a'},
 {c:'st',t:1,w:'確からしさを数字で表す方法が、推論の結果を評価するときに使われると考えられます。',s:'a'},
 {c:'ml',t:1,w:'学習による予測が、知識に基づく推論と組み合わせて使われる場面があると考えられます。',s:'a'},
-{c:'mb',t:2,w:'論理や数式を扱う基礎が、推論の仕組みを理解するときに、あとで役立つと考えられます。',s:'a'}],hist:[['知識表現と推論2-GHI',85],['人工知能入門2-GHI',70],['パターン認識2-GHIJKL',55],['確率・統計',50],['機械学習3-GHI',45]]}];
+{c:'mb',t:2,w:'論理や数式を扱う基礎が、推論の仕組みを理解するときに、あとで役立つと考えられます。',s:'a'}],hist:[['知識表現と推論2-GHI',85],['人工知能入門2-GHI',70],['パターン認識2-GHIJKL',55],['確率・統計',50],['機械学習3-GHI',45]]},
+{id:'r',n:'白石陽 研究室',real:1,f:['情報アーキテクチャ','高度ICT','知能情報科学'],th:'センサのデータや位置情報を集めて検索・活用する、データベースと空間情報の技術を研究',tags:['センサデータベース','空間情報','GIS','ストリームデータ','モバイルセンシング'],ls:[
+{c:'dbe',t:0,w:'データを整理して検索・管理する技術が、研究室の「センサデータベース」で、大量のセンサデータをためて調べる仕組みの土台になると考えられます。',s:'a',r:'教員ページ'},
+{c:'io',t:0,w:'身の回りの機器をネットワークにつなぐ考え方が、研究室でセンサから得たデータを集める「モバイルセンシング」の入口になると考えられます。',s:'a',r:'教員ページ'},
+{c:'ds',t:1,w:'データを効率よく扱う考え方が、研究室で絶え間なく届くセンサのデータを素早く処理する場面につながると考えられます。',s:'a',r:'教員ページ'},
+{c:'ml',t:1,w:'データから予測する方法が、研究室の「センサデータの予測とマイニング」につながると考えられます。',s:'a',r:'教員ページ'},
+{c:'dsn',t:1,w:'データを集めて読み取る基本が、研究室で位置情報や行動の記録を活用する場面の入口になると考えられます。',s:'a',r:'教員ページ'},
+{c:'nw',t:2,w:'機器どうしが通信するしくみが、研究室で扱うセンサネットワークを理解する手がかりになると考えられます。',s:'a',r:'教員ページ'}],hist:[],links:[['公立はこだて未来大学 教員ページ','https://www.fun.ac.jp/faculty/shiraishi-yoh/']]}];
 var REAL=['is','am','iy','d2','dp','hp','ie','cs','hi','sp','mk','sd','ip','ep','ic','gd'];
 var FS=['情報アーキテクチャ','高度ICT','メディアデザイン','複雑系情報科学','知能情報科学'];
 var cur='a',cc='la',ff='all',cq='',lq='',pq='';
@@ -508,9 +515,9 @@ function needNote(r,lb){if(lb&&r==='研究室紹介')return false;if(!(lb&&facUr
 function item(l,title,kd,sub,href,lb){return '<div class="node n'+l.t+'"><div class="card k-'+kd+'"><div class="row"><span class="kind k-'+kd+'">'+(kd==='lab'?'研究室':'講義')+'</span><strong>'+(href?'<a class="go" href="'+href+'">'+title+'</a>':title)+'</strong>'+(l.tm?'':'<span class="tier t'+l.t+'">'+T[l.t]+'</span>')+'</div>'+(sub?'<div class="note theme">研究テーマ:'+sub+'</div>':'')+(l.tm?'<div>'+term(l.tm)+'</div><div><span class="tier t'+l.t+'">'+T[l.t]+'</span></div>':'')+'<div>'+l.w+'</div><details class="src"><summary>根拠を見る</summary><div class="row note" style="margin-top:8px">'+badge(l)+(l.r?'<span>出典:'+srcLink(l.r,lb,kd==='crs')+'</span>':'')+'</div>'+(l.r&&needNote(l.r,lb)?'<p class="note" style="margin:8px 0 0">この出典は、公開ページのリンクを確認できていないため、名前のみ載せています。</p>':'')+'</details></div></div>'}
 function filt(){var h='<div role="group" aria-label="分野で絞り込む" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px">';['all'].concat(FS).forEach(function(f){h+='<button class="flt" data-f="'+f+'" aria-pressed="'+(ff===f)+'">'+(f==='all'?'すべて':f)+'</button>'});return h+'</div>'}
 function nz(x){return x.toLowerCase().replace(/[\s\u3000]/g,'')}
-var ROMA={"竹川佳成": "TAKEGAWA Yoshinari", "伊藤恵": "ITO Kei", "長田純一": "OSADA Junichi", "角薫": "SUMI Kaoru", "青木遥人": "AOKI Haruto", "松岡千春": "MATSUOKA Chiharu", "久保田修": "KUBOTA Osamu", "水野里香": "MIZUNO Rika", "森本圭介": "MORIMOTO Keisuke", "石田奈緒": "ISHIDA Nao", "河合慎一": "KAWAI Shinichi", "村上亜美": "MURAKAMI Ami", "藤原浩二": "FUJIWARA Koji", "西村結衣": "NISHIMURA Yui", "岡田拓海": "OKADA Takumi", "吉岡麻衣": "YOSHIOKA Mai", "内山隆": "UCHIYAMA Takashi"};
+var ROMA={"竹川佳成": "TAKEGAWA Yoshinari", "伊藤恵": "ITO Kei", "長田純一": "OSADA Junichi", "角薫": "SUMI Kaoru", "青木遥人": "AOKI Haruto", "松岡千春": "MATSUOKA Chiharu", "久保田修": "KUBOTA Osamu", "水野里香": "MIZUNO Rika", "森本圭介": "MORIMOTO Keisuke", "石田奈緒": "ISHIDA Nao", "河合慎一": "KAWAI Shinichi", "村上亜美": "MURAKAMI Ami", "藤原浩二": "FUJIWARA Koji", "西村結衣": "NISHIMURA Yui", "岡田拓海": "OKADA Takumi", "吉岡麻衣": "YOSHIOKA Mai", "内山隆": "UCHIYAMA Takashi", "白石陽": "SHIRAISHI Yoh"};
 function ro(n){var k=n.replace(/ 研究室.*$/,'');return ROMA[k]?' <span class="ro">'+ROMA[k]+'</span>':''}
-var YOMI={b:'あおき',i:'いしだ',d:'いとう',p:'うちやま',n:'おかだ',e:'おさだ',j:'かわい',f:'くぼた',q:'すみ',a:'たけがわ',m:'にしむら',l:'ふじわら',c:'まつおか',g:'みずの',k:'むらかみ',h:'もりもと',o:'よしおか'};
+var YOMI={b:'あおき',i:'いしだ',d:'いとう',p:'うちやま',n:'おかだ',r:'しらいし',e:'おさだ',j:'かわい',f:'くぼた',q:'すみ',a:'たけがわ',m:'にしむら',l:'ふじわら',c:'まつおか',g:'みずの',k:'むらかみ',h:'もりもと',o:'よしおか'};
 function gyo(k){var c=k.charAt(0),T=[['あ','あいうえお'],['か','かきくけこ'],['さ','さしすせそ'],['た','たちつてと'],['な','なにぬねの'],['は','はひふへほ'],['ま','まみむめも'],['や','やゆよ'],['ら','らりるれろ'],['わ','わをん']];for(var i=0;i<T.length;i++)if(T[i][1].indexOf(c)>=0)return T[i][0]+'行';return ''}
 var CY={'la': 'せんけいだいすう', 'pr': 'ぷろぐらみんぐえんしゅう', 'st': 'かくりつとうけい', 'im': 'がぞうじょうほうしょり', 'cg': 'にんちかがくにゅうもん', 'ml': 'きかいがくしゅう', 'pj': 'ぷろじぇくとがくしゅう', 'ie': 'じょうほうひょうげんにゅうもん', 'd2': 'じょうほうでざいんに', 'dp': 'じょうほうでざいんえんしゅうに', 'cs': 'にんちかがく', 'hi': 'ひゅーまんいんたふぇーす', 'hp': 'ひゅーまんいんたふぇーすえんしゅう', 'nw': 'こんぴゅーたねっとわーく', 'ai': 'じんこうちのうにゅうもん', 'cx': 'ふくざつけいにゅうもん', 'mk': 'もでるかとようきゅうかいはつ', 'sd': 'そふとうぇあせっけいろん', 'ip': 'じょうほうしょりえんしゅう', 'ep': 'えんぴっとかもく', 'gd': 'げんだいでざいんろん', 'ds': 'でーたこうぞうとあるごりずむ', 'dd': 'でざいんきそえんしゅう', 'mm': 'すうりもでるろん', 'rb': 'ろぼっとこうがくにゅうもん', 'se': 'そふとうぇあこうがくにゅうもん', 'os': 'おぺれーてぃんぐしすてむ', 'dbe': 'でーたべーすこうがく', 'sc': 'せきゅりてぃきそ', 'io': 'あいおーてぃーしすてむにゅうもん', 'gx': 'ぐらふぃっくでざいんえんしゅう', 'ix': 'いんたらくしょんでざいん', 'av': 'おんきょうえいぞうひょうげん', 'de': 'びぶんほうていしき', 'ns': 'ねっとわーくかがくにゅうもん', 'kr': 'ちしきひょうげんとすいろん', 'pa': 'ぱたーんにんしき', 'ir': 'じょうほうりてらしー', 'mb': 'すうがくきそ', 'dsn': 'でーたさいえんすにゅうもん', 'is': 'いんたらくてぃぶしすてむ', 'am': 'じんこうちのうとめでぃあ'};
 function sn(x){return hira(nz(String(x||''))).replace(/[ー・\-－]/g,'')}
